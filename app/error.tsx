@@ -24,6 +24,23 @@ export default function AppErrorBoundary({ error, reset }: Props) {
     });
   }, [error]);
 
+  useEffect(() => {
+    const message = String(error?.message || "");
+    const isChunkError = /Loading chunk|ChunkLoadError|dynamically imported module|Importing a module script failed/i.test(message);
+    if (!isChunkError) return;
+    try {
+      const key = "float:chunk-reload-at";
+      const last = Number(window.sessionStorage.getItem(key) || 0);
+      if (Date.now() - last < 15000) return;
+      window.sessionStorage.setItem(key, String(Date.now()));
+      const url = new URL(window.location.href);
+      url.searchParams.set("_r", String(Date.now()));
+      window.location.replace(url.toString());
+    } catch {
+      // sessionStorage unavailable: fall through to the manual retry buttons
+    }
+  }, [error]);
+
   const report = [
     "float client runtime error",
     `message: ${error.message || "(empty message; inspect browser console)"}`,
