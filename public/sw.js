@@ -1,5 +1,5 @@
-// v21：清缓存（账本卡片角色选择宽度、小金库存入表单重排）。
-const CACHE_VERSION = "ai-phone-pwa-v21";
+// v22：清缓存（新增网易云一起听；顺带清掉旧部署残留的首页快照，避免手机端空白页）。
+const CACHE_VERSION = "ai-phone-pwa-v22";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
